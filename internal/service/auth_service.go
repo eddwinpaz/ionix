@@ -32,6 +32,8 @@ func (s *AuthService) Login(ctx context.Context, email, password string) (string
 	user, err := s.users.GetByEmail(ctx, email)
 	if err != nil {
 		if errors.Is(err, repository.ErrNotFound) {
+			// Comparación descartable para no revelar por tiempo si el email existe.
+			auth.DummyCompare(password)
 			return "", nil, ErrInvalidCredentials
 		}
 		return "", nil, err

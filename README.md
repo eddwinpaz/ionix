@@ -314,14 +314,39 @@ consultas reales de GORM sin necesidad de levantar Postgres.
 ## Medidas de seguridad
 
 - Contraseñas con **bcrypt**; nunca se devuelven ni se registran.
-- **JWT** firmado con secreto de entorno y expiración configurable.
+- **JWT** firmado con secreto de entorno y expiración configurable. El
+  `JWT_SECRET` es **obligatorio** (mínimo 32 caracteres): la aplicación no
+  arranca con un secreto ausente o débil, para no operar nunca con uno inseguro.
 - **Logout** efectivo mediante denylist de tokens.
 - Contraseña temporal de un solo uso: el usuario nuevo debe cambiarla antes de
   operar.
 - **RBAC** por middleware y verificación de **propiedad** (un ejecutor solo accede
   a sus tareas).
+- Login de **tiempo constante**: cuando el email no existe se hace igualmente una
+  comparación bcrypt descartable, para no filtrar por tiempo qué emails están
+  registrados.
 - Validación de entrada en todos los endpoints.
 - Consultas parametrizadas por GORM (mitiga inyección SQL) y borrado lógico.
+- La base de datos se expone solo a `127.0.0.1` (no a toda la red).
+
+### Valores por defecto y producción
+
+Los valores por defecto de `docker-compose.yml` (`ADMIN_PASSWORD`, contraseña de
+Postgres, `JWT_SECRET`) existen para poder **correr el proyecto en local con un
+solo comando** y son intencionalmente conocidos. Para un despliegue real hay que
+definirlos por entorno con valores fuertes. El administrador semilla nace sin
+obligación de cambiar contraseña para agilizar la evaluación; en producción lo
+recomendable es forzar el cambio en el primer login (igual que con el resto de
+usuarios).
+
+### Limitaciones conocidas / mejoras futuras
+
+- **Invalidación de tokens ante cambio de contraseña o de rol:** hoy los tokens
+  vigentes siguen siendo válidos hasta expirar (TTL corto). Se resolvería con un
+  contador de "versión de sesión" por usuario, incluido en el JWT y verificado en
+  el middleware. Se dejó fuera por alcance para no sobrecargar la solución.
+- **Rate limiting / bloqueo por intentos fallidos** en el login.
+- **Refresh tokens** y rotación de credenciales.
 
 ## Publicar en un repositorio público
 

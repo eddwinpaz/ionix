@@ -1,3 +1,6 @@
+# Valores por defecto pensados para correr el proyecto en LOCAL con un solo
+# comando. No usar tal cual en producción: definir JWT_SECRET, ADMIN_PASSWORD y
+# POSTGRES_PASSWORD por entorno (ver README, sección "Medidas de seguridad").
 services:
   db:
     image: postgres:16-alpine
@@ -5,8 +8,9 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-tareas}
+    # Expuesto solo a localhost (acceso para depuración, no a toda la red).
     ports:
-      - "${DB_PORT:-5432}:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
