@@ -1,0 +1,13 @@
+# Variables de entorno con secretos
+.env
+
+# Binarios
+/bin/
+/gestor-tareas
+
+# Archivos de sistema
+.DS_Store
+
+# Documento original de la prueba (no se versiona)
+*.pdf
+1.1 Pureba Tecnica LT - Opcion B.md
