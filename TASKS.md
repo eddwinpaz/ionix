@@ -40,7 +40,7 @@ antes de avanzar.
 
 ## Fase 5 — Documentación y cierre
 - [x] `README.md`: instalación, uso con Docker, creación de usuarios de prueba,
-      ejemplos con `curl`, diagramas, decisiones de diseño, seguridad y nota de IA.
+      ejemplos con `curl`, diagramas, decisiones de diseño y seguridad.
 - [x] `gofmt`, `go vet` y `go test ./...` en verde.
 
 ## Fuera de alcance (posibles mejoras)

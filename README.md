@@ -23,7 +23,6 @@ PostgreSQL · JWT · bcrypt.
 - [Decisiones de diseño](#decisiones-de-diseño)
 - [Seguridad](#medidas-de-seguridad)
 - [Publicar en un repositorio público](#publicar-en-un-repositorio-público)
-- [Nota sobre el uso de IA](#nota-sobre-el-uso-de-ia)
 
 ---
 
@@ -359,13 +358,3 @@ git push -u origin main
 
 > El archivo `.env` está en `.gitignore` para no subir secretos; se versiona
 > `.env.example` como plantilla.
-
-## Nota sobre el uso de IA
-
-Se utilizó un asistente de IA como apoyo durante el desarrollo, del mismo modo
-que se usaría documentación oficial o Stack Overflow: para acelerar la escritura
-de código repetitivo (handlers, DTOs), redactar pruebas y revisar la
-documentación. Las decisiones de diseño —arquitectura en capas, el enfoque de
-JWT + denylist para el logout, el modelado de la máquina de estados como datos y
-la separación de responsabilidades— son propias y puedo explicarlas y
-defenderlas en la entrevista.
