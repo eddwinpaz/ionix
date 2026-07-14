@@ -9,6 +9,20 @@ PostgreSQL · JWT · bcrypt.
 
 ---
 
+## Entregables de la prueba
+
+La prueba técnica consta de tres ejercicios. Este repositorio contiene los tres:
+
+| Ejercicio | Descripción | Entregable |
+|---|---|---|
+| **1 — Desarrollo** | API REST de gestión de tareas (este proyecto) | El código de este repo + este `README.md` |
+| **2 — Preventa** | Evaluación técnica de la app mobile para "Maletas Martínez": plan de actividades y propuesta de arquitectura | [`EJERCICIO_2_PREVENTA.md`](EJERCICIO_2_PREVENTA.md) |
+| **3 — Liderazgo** | Buenas prácticas sugeridas a un equipo junior/middle (diseño, desarrollo y metodología) | [`EJERCICIO_3_BUENAS_PRACTICAS.md`](EJERCICIO_3_BUENAS_PRACTICAS.md) |
+
+> El resto de este documento corresponde al **Ejercicio 1**.
+
+---
+
 ## Índice
 - [Requisitos](#requisitos)
 - [Instalación y ejecución](#instalación-y-ejecución)
